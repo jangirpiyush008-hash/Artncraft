@@ -1,5 +1,6 @@
 {
   "hero": {
+    "base": "hero-df0af1ed",
     "alt": "Watercolor painting of coral flowers on a desk beside brushes and an open paint set",
     "author": "Victoria Bilsborough",
     "source": "https://commons.wikimedia.org/wiki/File:Watercolor_Flowers_(Unsplash).jpg",
@@ -12,6 +13,7 @@
     ]
   },
   "watercolor-painting-for-beginners": {
+    "base": "watercolor-painting-for-beginners-60aeda9c",
     "alt": "Hand brushing a teal watercolor wash onto a sheet of paper",
     "author": "Nik MacMillan",
     "source": "https://commons.wikimedia.org/wiki/File:Artist_painting_watercolor_(Unsplash).jpg",
@@ -24,6 +26,7 @@
     ]
   },
   "beginner-acrylic-painting-techniques": {
+    "base": "beginner-acrylic-painting-techniques-b5f0409f",
     "alt": "Paint tubes and well-used brushes lying on a paint-streaked wooden surface",
     "author": "Andrian Valeanu",
     "source": "https://commons.wikimedia.org/wiki/File:Andrian_Valeanu_2016-04-11_(Unsplash).jpg",
@@ -36,6 +39,7 @@
     ]
   },
   "color-theory-for-art-projects": {
+    "base": "color-theory-for-art-projects-7977c894",
     "alt": "Round palette with orange, yellow, blue, red and purple paint being mixed with a brush",
     "author": "Mike Petrucci",
     "source": "https://commons.wikimedia.org/wiki/File:Mix_of_paints_(Unsplash).jpg",
@@ -48,6 +52,7 @@
     ]
   },
   "creative-paper-crafts-at-home": {
+    "base": "creative-paper-crafts-at-home-3c0814b8",
     "alt": "Folded paper cranes in many colors scattered across a table",
     "author": "Dev Benjamin",
     "source": "https://commons.wikimedia.org/wiki/File:Paper_crane_table_(Unsplash).jpg",
@@ -60,6 +65,7 @@
     ]
   },
   "easy-paper-flower-tutorial": {
+    "base": "easy-paper-flower-tutorial-bc61a81d",
     "alt": "Handmade crepe paper flower with red petals and a yellow center",
     "author": "Norbert Höldin",
     "source": "https://commons.wikimedia.org/wiki/File:Papierblume.jpg",
@@ -72,6 +78,7 @@
     ]
   },
   "diy-home-decor-recycled-materials": {
+    "base": "diy-home-decor-recycled-materials-4dae96ac",
     "alt": "Glass jars reused as vases, each holding a dark-petaled flower",
     "author": "Maria Shanina",
     "source": "https://commons.wikimedia.org/wiki/File:Dalias_in_jars_(Unsplash).jpg",
@@ -84,6 +91,7 @@
     ]
   },
   "drawing-and-sketching-techniques": {
+    "base": "drawing-and-sketching-techniques-e5e1230b",
     "alt": "Black and white photo of an artist making a detailed line drawing on a large sheet of paper",
     "author": "GoaShape",
     "source": "https://commons.wikimedia.org/wiki/File:Artist_drawing_(Unsplash).jpg",
@@ -96,6 +104,7 @@
     ]
   },
   "essential-art-supplies-for-beginners": {
+    "base": "essential-art-supplies-for-beginners-1a7e036d",
     "alt": "Sharpened colored pencils standing in a green glass",
     "author": "Joe Shillington",
     "source": "https://commons.wikimedia.org/wiki/File:Colored_Pencils_(Unsplash).jpg",
@@ -108,6 +117,7 @@
     ]
   },
   "homemade-greeting-card-ideas": {
+    "base": "homemade-greeting-card-ideas-8a86c34d",
     "alt": "White envelopes tied with a gray ribbon beside two pencils and a eucalyptus sprig",
     "author": "Joanna Kosinska",
     "source": "https://commons.wikimedia.org/wiki/File:Envelopes_(Unsplash).jpg",
@@ -120,6 +130,7 @@
     ]
   },
   "introduction-to-mixed-media-art": {
+    "base": "introduction-to-mixed-media-art-37001f3e",
     "alt": "Table covered in layers of splattered paint with open paint tubes and a palette",
     "author": "Ricardo Viana",
     "source": "https://commons.wikimedia.org/wiki/File:Splatter_paint_on_white_table_(Unsplash).jpg",
@@ -132,6 +143,7 @@
     ]
   },
   "pottery-and-air-dry-clay-for-beginners": {
+    "base": "pottery-and-air-dry-clay-for-beginners-92044b3b",
     "alt": "Clay-covered hands shaping a small piece of clay on a work table",
     "author": "Alex Jones",
     "source": "https://commons.wikimedia.org/wiki/File:Pottery_and_craft_(Unsplash).jpg",
@@ -144,6 +156,7 @@
     ]
   },
   "beginner-fabric-painting-projects": {
+    "base": "beginner-fabric-painting-projects-ce45c39e",
     "alt": "Historic Indian kalamkari cotton textile with painted figures and flowers on a red ground",
     "author": "The Metropolitan Museum of Art (Open Access)",
     "source": "https://commons.wikimedia.org/wiki/File:Kalamkari_Rumal_MET_DT255370.jpg",
@@ -156,6 +169,7 @@
     ]
   },
   "category-painting": {
+    "base": "category-painting-13f4cedb",
     "alt": "Hand painting rows of blue brush strokes on white paper",
     "author": "Bench Accounting",
     "source": "https://commons.wikimedia.org/wiki/File:Bench_Accounting_2015-11-30_(Unsplash_unG80SBSfMU).jpg",
@@ -168,6 +182,7 @@
     ]
   },
   "category-creative-ideas": {
+    "base": "category-creative-ideas-48706fed",
     "alt": "Craft tools on a blue surface: tape, scissors, a rotary cutter, a ruler and sticky notes",
     "author": "Jo Szczepanska",
     "source": "https://commons.wikimedia.org/wiki/File:Everything_you_need_(Unsplash).jpg",

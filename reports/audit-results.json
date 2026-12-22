@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T17:10:53.541Z",
+  "generated": "2026-12-22T17:19:51.457Z",
   "checks": [
     {
       "name": "[site] Unique, sized titles and meta descriptions; robots meta correct",
@@ -162,27 +162,27 @@
   "metrics": {
     "lab": {
       "/": {
-        "lcp_ms": 1128,
-        "cls": 0,
-        "interaction_ms": 37,
-        "transfer_kb": 265
+        "lcp_ms": 1080,
+        "cls": 0.0053,
+        "interaction_ms": 29,
+        "transfer_kb": 266
       },
       "/watercolor-painting-for-beginners/": {
-        "lcp_ms": 1156,
+        "lcp_ms": 980,
         "cls": 0.0586,
-        "interaction_ms": 20,
+        "interaction_ms": 19,
         "transfer_kb": 163
       },
       "/painting/": {
         "lcp_ms": 1092,
-        "cls": 0,
-        "interaction_ms": 31,
+        "cls": 0.0057,
+        "interaction_ms": 29,
         "transfer_kb": 150
       },
       "/about/": {
-        "lcp_ms": 864,
-        "cls": 0.0317,
-        "interaction_ms": 23,
+        "lcp_ms": 788,
+        "cls": 0,
+        "interaction_ms": 21,
         "transfer_kb": 131
       }
     }

@@ -139,8 +139,8 @@ for (const x of [...articles.map((a) => a.image), ...categories.map((c) => c.ima
 
 function img(name, { sizes = "100vw", eager = false, cls = "", alt } = {}) {
   const m = images[name];
-  const srcset = m.widths.map((w) => `/images/${name}-${w}.webp ${w}w`).join(", ");
-  return `<img src="/images/${name}-800.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt ?? m.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ""}>`;
+  const srcset = m.widths.map((w) => `/images/${m.base}-${w}.webp ${w}w`).join(", ");
+  return `<img src="/images/${m.base}-800.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt ?? m.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ""}>`;
 }
 
 // ---------------------------------------------------------------- assets
@@ -299,7 +299,7 @@ ${GTM_HEAD}<link rel="preload" href="/fonts/fraunces-latin-var.woff2" as="font" 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${abs(`/images/${ogImage}-og.jpg`)}">
+<meta property="og:image" content="${abs(`/images/${images[ogImage].base}-og.jpg`)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(ogImageAlt || images[ogImage].alt)}">
@@ -501,10 +501,10 @@ ${a.toc.map((t) => `          <li><a href="#${t.id}">${esc(typo(t.text))}</a></l
   const ld = [
     orgNode(), websiteNode(),
     webPageNode(a.url, { name: a.metaTitle, description: a.metaDescription, extra: { primaryImageOfPage: { "@id": abs(a.url) + "#primaryimage" } } }),
-    { "@type": "ImageObject", "@id": abs(a.url) + "#primaryimage", url: abs(`/images/${a.image}-1200.webp`), contentUrl: abs(`/images/${a.image}-1200.webp`), width: 1200, height: 800, caption: images[a.image].alt },
+    { "@type": "ImageObject", "@id": abs(a.url) + "#primaryimage", url: abs(`/images/${images[a.image].base}-1200.webp`), contentUrl: abs(`/images/${images[a.image].base}-1200.webp`), width: 1200, height: 800, caption: images[a.image].alt },
     {
       "@type": "BlogPosting", "@id": abs(a.url) + "#article", headline: a.title, description: a.metaDescription,
-      image: [abs(`/images/${a.image}-1200.webp`), abs(`/images/${a.image}-og.jpg`)],
+      image: [abs(`/images/${images[a.image].base}-1200.webp`), abs(`/images/${images[a.image].base}-og.jpg`)],
       datePublished: a.published, dateModified: a.updated,
       author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
       mainEntityOfPage: { "@id": abs(a.url) + "#webpage" }, isPartOf: { "@id": WEBSITE_ID },
