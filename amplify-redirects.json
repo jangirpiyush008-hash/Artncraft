@@ -1,0 +1,72 @@
+[
+  {
+    "source": "/home",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "/index",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "/about-us",
+    "target": "/about/",
+    "status": "301"
+  },
+  {
+    "source": "/about-us/",
+    "target": "/about/",
+    "status": "301"
+  },
+  {
+    "source": "/contact-us",
+    "target": "/contact/",
+    "status": "301"
+  },
+  {
+    "source": "/contact-us/",
+    "target": "/contact/",
+    "status": "301"
+  },
+  {
+    "source": "/privacy",
+    "target": "/privacy-policy/",
+    "status": "301"
+  },
+  {
+    "source": "/privacy/",
+    "target": "/privacy-policy/",
+    "status": "301"
+  },
+  {
+    "source": "/terms",
+    "target": "/terms-and-conditions/",
+    "status": "301"
+  },
+  {
+    "source": "/terms/",
+    "target": "/terms-and-conditions/",
+    "status": "301"
+  },
+  {
+    "source": "/cookies",
+    "target": "/cookie-policy/",
+    "status": "301"
+  },
+  {
+    "source": "/cookies/",
+    "target": "/cookie-policy/",
+    "status": "301"
+  },
+  {
+    "source": "/category/<slug>/",
+    "target": "/<slug>/",
+    "status": "301"
+  },
+  {
+    "source": "/<*>",
+    "target": "/404.html",
+    "status": "404-200"
+  }
+]

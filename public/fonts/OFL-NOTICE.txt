@@ -1,0 +1,3 @@
+Fraunces and Source Sans 3 are licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+Fraunces Copyright 2020 The Fraunces Project Authors. Source Sans 3 Copyright 2010-2020 Adobe.

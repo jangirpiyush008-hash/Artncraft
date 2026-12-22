@@ -1,0 +1,195 @@
+{
+  "generated": "2026-12-22T16:23:40.655Z",
+  "checks": [
+    {
+      "name": "Production build refuses unconfirmed publisher details",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Unique, sized titles and meta descriptions; robots meta correct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Exactly one H1 per page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Heading levels never skip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Absolute self-referencing canonicals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Internal links resolve, use trailing slashes and descriptive text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] In-page anchors resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Images: alt, width/height, WebP, srcset, one eager image max",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] JSON-LD valid with Organization, WebSite, BreadcrumbList, complete BlogPosting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] Markup is compatible with strict CSP (no inline styles/handlers)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[preview] No placeholder text, ad code or email forms; GTM once in <head> after denied consent defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Unique, sized titles and meta descriptions; robots meta correct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Exactly one H1 per page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Heading levels never skip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Absolute self-referencing canonicals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Internal links resolve, use trailing slashes and descriptive text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] In-page anchors resolve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Images: alt, width/height, WebP, srcset, one eager image max",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] JSON-LD valid with Organization, WebSite, BreadcrumbList, complete BlogPosting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] Markup is compatible with strict CSP (no inline styles/handlers)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[production markup] No placeholder text, ad code or email forms; GTM once in <head> after denied consent defaults",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap.xml lists all 29 indexable pages with lastmod",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt (production) allows crawling and references the sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt (preview) blocks crawling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "12 articles: length, category + related links, required sections, no stats/external URLs, no repetition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "No console errors, CSP violations or failed requests (31 pages)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "axe-core: no WCAG 2.0/2.1/2.2 A/AA or best-practice violations (62 page scans)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Homepage accordion: keyboard, one-at-a-time, Escape, collapse, crawlable content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile menu (toggle, Escape, works without JS) and no horizontal scroll at 320px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Consent banner: denied by default, no storage before choice, Reject/Accept persist, settings reopen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Search: relevant results, escaped output, empty state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Lab Core Web Vitals proxies within targets (throttled mobile, local server)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "metrics": {
+    "lab": {
+      "/": {
+        "lcp_ms": 1044,
+        "cls": 0,
+        "interaction_ms": 27,
+        "transfer_kb": 208
+      },
+      "/watercolor-painting-for-beginners/": {
+        "lcp_ms": 912,
+        "cls": 0,
+        "interaction_ms": 20,
+        "transfer_kb": 151
+      },
+      "/painting/": {
+        "lcp_ms": 1072,
+        "cls": 0.0133,
+        "interaction_ms": 24,
+        "transfer_kb": 145
+      },
+      "/about/": {
+        "lcp_ms": 840,
+        "cls": 0.0294,
+        "interaction_ms": 28,
+        "transfer_kb": 133
+      }
+    }
+  }
+}
