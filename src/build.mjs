@@ -1,5 +1,5 @@
 // Art & Craft static site generator.
-// Usage: node src/build.mjs [--production] [--out dir]
+// Usage: node src/build.mjs [--out dir]   (always builds the live, indexable site)
 import { readFile, writeFile, mkdir, readdir, rm, cp, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -9,9 +9,6 @@ import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const PRODUCTION = args.includes("--production");
-// Test-only escape hatch used by tests/audit.mjs to inspect production markup in a scratch dir.
-const SKIP_CONFIRM = args.includes("--unsafe-skip-confirmation-for-tests");
 const OUT = path.resolve(ROOT, args.includes("--out") ? args[args.indexOf("--out") + 1] : "dist");
 
 const config = (await import(pathToFileURL(path.join(ROOT, "site.config.mjs")).href + `?t=${Date.now()}`)).default;
@@ -34,18 +31,13 @@ const editorialEmail = config.editorialEmail || email;
 const privacyEmail = config.privacyEmail || email;
 const A = config.publisherAddress;
 
-// ---------------------------------------------------------------- production gate
+// ---------------------------------------------------------------- owner to-do list (build warnings, never blocks)
 const problems = [];
 if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(SITE)) problems.push(`siteUrl must be an https:// origin without a path (got ${SITE})`);
 if (/(^|\.)example\.(com|org|net)$/i.test(SITE_HOST)) problems.push("siteUrl is still the example.com placeholder");
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(`publisherEmail is not a valid address: "${email}"`);
 if (!config.emailConfirmed) problems.push(`publisherEmail "${email}" has not been confirmed by the owner (supplied as "${config.publisherEmailAsSupplied}")`);
 if (!config.addressConfirmed) problems.push("publisherAddress has not been confirmed by the owner");
-if (PRODUCTION && problems.length && !SKIP_CONFIRM) {
-  console.error("\nProduction build blocked. Resolve these items in site.config.mjs:\n" + problems.map((p) => "  - " + p).join("\n") + "\n");
-  process.exit(1);
-}
-const PREVIEW = !PRODUCTION;
 
 // ---------------------------------------------------------------- content loading
 async function loadDir(dir) {
@@ -283,8 +275,7 @@ ${categories.map((c) => `          <li><a href="/${c.slug}/">${esc(c.name)}</a><
 function layout({ url, title, description, body, ld, ogType = "website", ogImage = "hero", ogImageAlt, noindex = false, article = null }) {
   if (!title || !description) throw new Error(`Missing title/description for ${url}`);
   const canonical = abs(url);
-  const robots = noindex || PREVIEW ? `<meta name="robots" content="noindex${PREVIEW ? ", nofollow" : ", follow"}">\n` : "";
-  const preview = PREVIEW ? `<aside class="preview-note" aria-label="Preview notice"><div class="wrap"><p><strong>Preview build.</strong> Not for publication: the domain, publisher email and postal address are awaiting owner confirmation.</p></div></aside>` : "";
+  const robots = noindex ? `<meta name="robots" content="noindex, follow">\n` : "";
   return `<!doctype html>
 <html lang="${config.language}">
 <head>
@@ -320,7 +311,6 @@ ${article ? `<meta property="article:published_time" content="${article.publishe
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-${preview}
 ${header(url)}
 <main id="main">
 ${body}
@@ -458,28 +448,6 @@ ${TOPICS.map((t, i) => `      <li><a class="tile tile-${i + 1}" href="${t.url}">
     <div class="section-head"><div><h2 id="latest-title">Latest Articles</h2><p>New tutorials and technique guides from Art &amp; Craft.</p></div><a class="section-link" href="/creative-ideas/">Browse everything</a></div>
     <div class="card-grid">
         ${latest.map((a) => card(a, { expander: true })).join("\n        ")}
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="newsletter-title">
-  <div class="wrap">
-    <div class="newsletter">
-      <div>
-        <h2 id="newsletter-title">The Art &amp; Craft Newsletter</h2>
-        <p>We are preparing an occasional email for readers who want new projects without checking the site. When it launches, subscribers will receive:</p>
-        <ul>
-          <li>New tutorials and technique guides as they are published</li>
-          <li>Seasonal project ideas for holidays, gifts and home decor</li>
-          <li>Practical tips on choosing and caring for supplies</li>
-        </ul>
-        <p>Sign-up will always be opt-in: no pre-ticked boxes, a clear explanation of what we send and how often, and an unsubscribe link in every email. Our <a href="/privacy-policy/">Privacy Policy</a> will be updated before we collect any email addresses.</p>
-      </div>
-      <div class="status-box" role="status">
-        <span class="status-label">Not yet available</span>
-        <p><strong>Newsletter sign-up is not open yet.</strong> We have not connected an email service, so this page does not collect email addresses.</p>
-        <p>In the meantime, every new article appears in our <a href="/creative-ideas/">Creative Ideas</a> archive.</p>
-      </div>
     </div>
   </div>
 </section>`;
@@ -680,9 +648,7 @@ await writeFile(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UT
 ${indexable.map((r) => `  <url><loc>${abs(r.url)}</loc><lastmod>${r.lastmod}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-await writeFile(path.join(OUT, "robots.txt"), PREVIEW
-  ? `# Preview build: not for indexing. The production build replaces this file.\nUser-agent: *\nDisallow: /\n`
-  : `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${abs("/sitemap.xml")}\n`);
+await writeFile(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 
 const securityHeaders = [
   `Content-Security-Policy: ${CSP}`,
@@ -691,8 +657,7 @@ const securityHeaders = [
   "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   "X-Frame-Options: DENY",
   "Cross-Origin-Opener-Policy: same-origin",
-  ...(PRODUCTION ? ["Strict-Transport-Security: max-age=31536000; includeSubDomains"] : []),
-  ...(PREVIEW ? ["X-Robots-Tag: noindex, nofollow"] : []),
+  "Strict-Transport-Security: max-age=31536000; includeSubDomains",
 ];
 await writeFile(path.join(OUT, "_headers"), `/*
 ${securityHeaders.map((h) => "  " + h).join("\n")}
@@ -721,8 +686,7 @@ const REDIRECTS = [
 await writeFile(path.join(OUT, "_redirects"), `# Permanent redirects (Netlify / Cloudflare Pages format). Keep old URLs here when slugs change.\n${REDIRECTS.map(([f, t]) => `${f} ${t} 301`).join("\n")}\n`);
 // AWS Amplify: headers file (read from the repo root at deploy time) and console redirect rules.
 {
-  const ampHeaders = securityHeaders.filter((h) => !h.startsWith("X-Robots-Tag") && !h.startsWith("Strict-Transport"))
-    .concat(["Strict-Transport-Security: max-age=31536000; includeSubDomains"]);
+  const ampHeaders = securityHeaders;
   const kv = (h) => { const i = h.indexOf(":"); return [h.slice(0, i), h.slice(i + 1).trim()]; };
   const block = (pattern, hs) => `  - pattern: '${pattern}'\n    headers:\n` + hs.map((h) => { const [k, v] = kv(h); return `      - key: '${k}'\n        value: "${v.replace(/"/g, '\\"')}"`; }).join("\n");
   const yml = `# Generated by src/build.mjs. Do not edit by hand; run npm run build and commit.\n# AWS Amplify applies these headers at deploy time.\ncustomHeaders:\n` + [
@@ -743,6 +707,6 @@ await writeFile(path.join(OUT, "security-headers.json"), JSON.stringify({ csp: C
 
 // ---------------------------------------------------------------- summary
 const sizeOf = async (f) => (await stat(path.join(OUT, f))).size;
-console.log(`Built ${routes.length} pages (${indexable.length} in sitemap) → ${path.relative(ROOT, OUT)}/ [${PRODUCTION ? "production" : "preview"}]`);
+console.log(`Built ${routes.length} pages (${indexable.length} in sitemap) → ${path.relative(ROOT, OUT)}/ for ${SITE}`);
 console.log(`  css ${(await sizeOf("assets/" + cssName) / 1024).toFixed(1)} KB, js ${(await sizeOf("assets/" + jsName) / 1024).toFixed(1)} KB`);
-if (PREVIEW && problems.length) console.log("  Preview only. Items blocking a production build:\n" + problems.map((p) => "   - " + p).join("\n"));
+if (problems.length) console.warn("  Still to confirm by the owner:\n" + problems.map((p) => "   - " + p).join("\n"));

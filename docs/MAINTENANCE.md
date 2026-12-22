@@ -18,7 +18,7 @@ Use only images whose licence permits commercial use (e.g. Unsplash, Pexels, Wik
 ## Analytics, ads, newsletter
 - Before adding tags in GTM, update the Privacy and Cookie policies.
 - Do not add AdSense/ad code until the account is approved; label ads "Advertisement", keep them visually separate, and update the Advertising Disclosure first.
-- Newsletter: connect a provider with double opt-in, set `newsletter.enabled` and `formAction`, add an unticked consent checkbox, and update the Privacy Policy before enabling.
+- Newsletter: there is no sign-up on the site. Before adding one, connect a provider with double opt-in and update the Privacy Policy.
 
 ## Regular checks
 - Monthly: `npm audit`, `npm run audit`, Search Console coverage and Core Web Vitals reports.

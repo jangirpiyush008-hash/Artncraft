@@ -3,7 +3,10 @@
 // Every page reads publisher details from this file. Update values here only.
 // ---------------------------------------------------------------------------
 // Items marked CONFIRM must be verified by the owner before a production build.
-// `npm run build:production` refuses to build until every confirmation flag is true.
+// Unconfirmed items are listed as warnings at the end of every build.
+
+const { AWS_APP_ID, AWS_BRANCH } = process.env;
+const amplifyUrl = AWS_APP_ID && AWS_BRANCH ? `https://${AWS_BRANCH.toLowerCase().replace(/[^a-z0-9-]+/g, "-")}.${AWS_APP_ID}.amplifyapp.com` : null;
 
 export default {
   // --- Identity -------------------------------------------------------------
@@ -12,9 +15,11 @@ export default {
   language: "en-US",
   locale: "en_US",
 
-  // CONFIRM: the live HTTPS domain (no trailing slash). example.com is a reserved
-  // placeholder and is rejected by the production build. Can also be set with SITE_URL.
-  siteUrl: process.env.SITE_URL || "https://example.com",
+  // Live HTTPS address (no trailing slash), used for canonical links and the sitemap:
+  // 1. SITE_URL, if set (use this for a custom domain);
+  // 2. otherwise the app's own amplifyapp.com address, which Amplify supplies during a build;
+  // 3. otherwise a placeholder, for local builds only.
+  siteUrl: process.env.SITE_URL || amplifyUrl || "https://example.com",
 
   // --- Publisher ------------------------------------------------------------
   publisherName: "Art & Craft",
@@ -51,10 +56,6 @@ export default {
   contentDate: "2026-12-22",
 
   // --- Features -------------------------------------------------------------
-  // Newsletter: no email service is connected, so no sign-up form is rendered.
-  // To enable, connect a provider with double opt-in and set formAction.
-  newsletter: { enabled: false, formAction: null },
-
   // Analytics: Google Tag Manager container supplied by the owner. Loaded on every page
   // with Google Consent Mode defaults set to "denied"; analytics storage is only granted
   // after the visitor clicks Accept in the cookie banner. Set to null to remove GTM.

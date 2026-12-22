@@ -14,10 +14,10 @@ All browser checks used Playwright + Chromium against a local server that applie
 | Each article links to its category and 2–5 related articles; Related Articles block on each article | Pass |
 | JSON-LD: Organization, WebSite, WebPage/CollectionPage/AboutPage/ContactPage, BlogPosting (headline, image, dates, author, publisher), BreadcrumbList; no Person, ratings, reviews or FAQ schema | Pass |
 | Open Graph + Twitter card tags with 1200×630 images | Implemented |
-| `robots.txt`: production allows crawling (CSS/JS/images not blocked) and lists the sitemap; preview blocks all | Pass |
+| `robots.txt`: allows crawling (CSS/JS/images not blocked) and lists the sitemap | Pass |
 | 301 redirect rules for common aliases (`/about-us`, `/privacy`, `/category/*`…) | Implemented (`_redirects`, `amplify-redirects.json`) |
 | 12 articles 800–1,050 words, required sections, no statistics/external URLs, no repeated 8-word passages across articles | Pass |
-| Production build blocked until domain, email and address confirmed | Pass |
+| No preview banner, "coming soon" or unavailable notices | Pass |
 
 ## Accessibility (WCAG 2.2 AA target)
 | Check | Result |

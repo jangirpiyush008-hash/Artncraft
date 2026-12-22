@@ -1,10 +1,7 @@
 # AWS Amplify Hosting build specification for the Art & Craft static site.
-# - By default every branch builds a PREVIEW (noindex, robots.txt Disallow, preview banner).
-# - For the live site set these environment variables in Amplify (App settings > Environment variables):
-#     AC_PRODUCTION = true
-#     SITE_URL      = https://your-domain.com   (the real domain, no trailing slash)
-#   and set emailConfirmed / addressConfirmed to true in site.config.mjs after verifying them.
-#   The production build fails on purpose until those confirmations are made.
+# - Every build is the live, indexable site.
+# - Custom domain: set the environment variable SITE_URL = https://your-domain.com (no trailing slash).
+#   Without it, the app's own amplifyapp.com address is used.
 # - Security headers come from customHttp.yml; redirects/404 from amplify-redirects.json (paste into
 #   Amplify console > Hosting > Rewrites and redirects > Manage redirects > Open text editor).
 version: 1
@@ -17,7 +14,7 @@ frontend:
         - npm ci --no-audit --no-fund
     build:
       commands:
-        - if [ "$AC_PRODUCTION" = "true" ]; then npm run build:production; else npm run build; fi
+        - npm run build
   artifacts:
     baseDirectory: dist
     files:

@@ -2,11 +2,11 @@
 
 ## 1. Before going live: confirm publisher details
 
-`npm run build:production` deliberately fails until these are resolved in `site.config.mjs`:
+Every build is live and indexable. The build lists these as warnings until they are resolved:
 
 | Item | Current value | Action |
 |---|---|---|
-| Domain | `https://example.com` placeholder | Set `SITE_URL` env var in Amplify (or `siteUrl` in config) to the real `https://` domain |
+| Domain | The app's amplifyapp.com address, unless `SITE_URL` is set | Set `SITE_URL` env var in Amplify (or `siteUrl` in config) to the real `https://` domain |
 | Email | `artncraft.info@gmail.com` (supplied as "ekail artncraft.info@gmail.com") | Send a test message, confirm the mailbox works, then set `emailConfirmed: true` |
 | Address | 9521 Sunset Dr, Atlanta, GA 30398, USA | Verify it is correct and authorized for publication, then set `addressConfirmed: true` (note: please double-check the ZIP code) |
 
@@ -15,8 +15,7 @@
 1. AWS Console → Amplify → **Create new app** → GitHub → select this repository and branch `main`.
 2. Amplify detects `amplify.yml` automatically. Keep it.
 3. **Environment variables** (App settings → Environment variables):
-   - Leave unset to deploy a *preview* (noindex, robots.txt blocks crawling, preview banner).
-   - For the live site: `AC_PRODUCTION=true` and `SITE_URL=https://your-domain.com`.
+   - `SITE_URL=https://your-domain.com` once a custom domain is connected.
 4. Deploy.
 
 ## 3. Headers
@@ -48,7 +47,7 @@ Amplify → **Hosting → Custom domains** → add the domain and follow the DNS
 
 ## 8. Post-deploy checks
 
-- `https://your-domain.com/robots.txt` shows `Allow: /` and the sitemap line (production only).
-- View source: no `noindex`, canonical uses the real domain, no preview banner.
+- `https://your-domain.com/robots.txt` shows `Allow: /` and the sitemap line.
+- View source: no `noindex`, canonical uses the real domain.
 - `curl -I https://your-domain.com/` shows the security headers.
 - Run PageSpeed Insights on `/` and one article (field data appears only after enough traffic).

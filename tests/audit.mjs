@@ -1,5 +1,5 @@
 // Art & Craft pre-launch audit. Usage: npm run audit
-// 1. Builds the preview site and a production-shaped copy (scratch dir) for SEO checks.
+// 1. Builds the site and a copy with a test domain (scratch dir) for SEO checks.
 // 2. Static checks on every HTML page (metadata, headings, links, images, schema).
 // 3. Browser checks with Playwright: console/CSP errors, axe-core (WCAG 2.2 A/AA rules),
 //    keyboard accordion, mobile menu, search, and lab CLS/LCP on a throttled mobile profile.
@@ -22,9 +22,7 @@ const check = (name, problems) => (problems.length ? fail(name, problems.slice(0
 
 // ------------------------------------------------------------------ builds
 execFileSync("node", ["src/build.mjs"], { cwd: ROOT, stdio: "inherit" });
-const gate = spawnSync("node", ["src/build.mjs", "--production", "--out", path.join(os.tmpdir(), "ac-gate")], { cwd: ROOT, encoding: "utf8" });
-gate.status === 1 && /Production build blocked/.test(gate.stderr) ? pass("Production build refuses unconfirmed publisher details") : fail("Production gate", `exit ${gate.status}`);
-execFileSync("node", ["src/build.mjs", "--production", "--unsafe-skip-confirmation-for-tests", "--out", PROD_DIR], { cwd: ROOT, env: { ...process.env, SITE_URL: "https://www.artandcraft-audit.test" }, stdio: "ignore" });
+execFileSync("node", ["src/build.mjs", "--out", PROD_DIR], { cwd: ROOT, env: { ...process.env, SITE_URL: "https://www.artandcraft-audit.test" }, stdio: "ignore" });
 
 // ------------------------------------------------------------------ static checks
 async function htmlFiles(dir, base = dir) {
@@ -78,9 +76,8 @@ async function staticAudit(dir, mode) {
     if (!isUtility && canon !== site + url) P.canonical.push(`${url}: canonical ${canon}`);
     // robots meta
     const robots = attr(html.match(/<meta name="robots"[^>]*>/)?.[0] || "", "content");
-    if (mode === "production" && !isUtility && robots) P.meta.push(`${url}: unexpected robots ${robots}`);
-    if (mode === "production" && isUtility && !/noindex/.test(robots || "")) P.meta.push(`${url}: utility page should be noindex`);
-    if (mode === "preview" && !/noindex/.test(robots || "")) P.meta.push(`${url}: preview page is indexable`);
+    if (!isUtility && robots) P.meta.push(`${url}: unexpected robots ${robots}`);
+    if (isUtility && !/noindex/.test(robots || "")) P.meta.push(`${url}: utility page should be noindex`);
     // links
     for (const m of html.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
       const href = m[1];
@@ -134,7 +131,7 @@ async function staticAudit(dir, mode) {
     if (iConsent < 0 || iConsent > iGtm || !/analytics_storage:"denied"/.test(head)) P.content.push(`${url}: consent defaults missing or after GTM`);
     if (/<form[\s\S]*?type="email"/i.test(html)) P.content.push(`${url}: email collection form present`);
   }
-  const label = mode === "production" ? "[production markup] " : "[preview] ";
+  const label = mode === "production" ? "[test domain] " : "[site] ";
   check(label + "Unique, sized titles and meta descriptions; robots meta correct", P.meta);
   check(label + "Exactly one H1 per page", P.h1);
   check(label + "Heading levels never skip", P.headings);
@@ -161,9 +158,8 @@ const prod = await staticAudit(PROD_DIR, "production");
   for (const [u, d] of locs) { if (!expected.includes(u)) probs.push(`unexpected ${u}`); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) probs.push(`bad lastmod ${u}`); }
   check(`sitemap.xml lists all ${expected.length} indexable pages with lastmod`, probs);
   const rb = await readFile(path.join(PROD_DIR, "robots.txt"), "utf8");
-  check("robots.txt (production) allows crawling and references the sitemap", [/Disallow: \/\s*$/m.test(rb) && !/Disallow: \/search/.test(rb) ? "blocks all" : "", /Sitemap: https:\/\/www\.artandcraft-audit\.test\/sitemap\.xml/.test(rb) ? "" : "no sitemap line", /Disallow: \/(assets|fonts|images)/.test(rb) ? "blocks CSS/JS/images" : ""].filter(Boolean));
-  const rbp = await readFile(path.join(ROOT, "dist/robots.txt"), "utf8");
-  check("robots.txt (preview) blocks crawling", /Disallow: \/\s*$/m.test(rbp) ? [] : ["preview robots allows crawling"]);
+  check("robots.txt allows crawling and references the sitemap", [/Disallow: \/\s*$/m.test(rb) && !/Disallow: \/search/.test(rb) ? "blocks all" : "", /Sitemap: https:\/\/www\.artandcraft-audit\.test\/sitemap\.xml/.test(rb) ? "" : "no sitemap line", /Disallow: \/(assets|fonts|images)/.test(rb) ? "blocks CSS/JS/images" : ""].filter(Boolean));
+  check("No preview banner, coming-soon or unavailable notices", prod.pages.filter((p) => /preview build|not for publication|coming soon|not yet available|under construction/i.test(p.html)).map((p) => p.url));
 }
 
 // article content checks

@@ -1,108 +1,103 @@
 {
-  "generated": "2026-12-22T16:50:25.468Z",
+  "generated": "2026-12-22T17:10:53.541Z",
   "checks": [
     {
-      "name": "Production build refuses unconfirmed publisher details",
+      "name": "[site] Unique, sized titles and meta descriptions; robots meta correct",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Unique, sized titles and meta descriptions; robots meta correct",
+      "name": "[site] Exactly one H1 per page",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Exactly one H1 per page",
+      "name": "[site] Heading levels never skip",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Heading levels never skip",
+      "name": "[site] Absolute self-referencing canonicals",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Absolute self-referencing canonicals",
+      "name": "[site] Internal links resolve, use trailing slashes and descriptive text",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Internal links resolve, use trailing slashes and descriptive text",
+      "name": "[site] In-page anchors resolve",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] In-page anchors resolve",
+      "name": "[site] Images: alt, width/height, WebP, srcset, one eager image max",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Images: alt, width/height, WebP, srcset, one eager image max",
+      "name": "[site] JSON-LD valid with Organization, WebSite, BreadcrumbList, complete BlogPosting",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] JSON-LD valid with Organization, WebSite, BreadcrumbList, complete BlogPosting",
+      "name": "[site] Markup is compatible with strict CSP (no inline styles/handlers)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] Markup is compatible with strict CSP (no inline styles/handlers)",
+      "name": "[site] No placeholder text, ad code or email forms; GTM once in <head> after denied consent defaults",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[preview] No placeholder text, ad code or email forms; GTM once in <head> after denied consent defaults",
+      "name": "[test domain] Unique, sized titles and meta descriptions; robots meta correct",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Unique, sized titles and meta descriptions; robots meta correct",
+      "name": "[test domain] Exactly one H1 per page",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Exactly one H1 per page",
+      "name": "[test domain] Heading levels never skip",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Heading levels never skip",
+      "name": "[test domain] Absolute self-referencing canonicals",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Absolute self-referencing canonicals",
+      "name": "[test domain] Internal links resolve, use trailing slashes and descriptive text",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Internal links resolve, use trailing slashes and descriptive text",
+      "name": "[test domain] In-page anchors resolve",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] In-page anchors resolve",
+      "name": "[test domain] Images: alt, width/height, WebP, srcset, one eager image max",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Images: alt, width/height, WebP, srcset, one eager image max",
+      "name": "[test domain] JSON-LD valid with Organization, WebSite, BreadcrumbList, complete BlogPosting",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] JSON-LD valid with Organization, WebSite, BreadcrumbList, complete BlogPosting",
+      "name": "[test domain] Markup is compatible with strict CSP (no inline styles/handlers)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "[production markup] Markup is compatible with strict CSP (no inline styles/handlers)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "[production markup] No placeholder text, ad code or email forms; GTM once in <head> after denied consent defaults",
+      "name": "[test domain] No placeholder text, ad code or email forms; GTM once in <head> after denied consent defaults",
       "ok": true,
       "detail": ""
     },
@@ -112,12 +107,12 @@
       "detail": ""
     },
     {
-      "name": "robots.txt (production) allows crawling and references the sitemap",
+      "name": "robots.txt allows crawling and references the sitemap",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "robots.txt (preview) blocks crawling",
+      "name": "No preview banner, coming-soon or unavailable notices",
       "ok": true,
       "detail": ""
     },
@@ -167,28 +162,28 @@
   "metrics": {
     "lab": {
       "/": {
-        "lcp_ms": 1088,
-        "cls": 0.013,
-        "interaction_ms": 32,
-        "transfer_kb": 268
+        "lcp_ms": 1128,
+        "cls": 0,
+        "interaction_ms": 37,
+        "transfer_kb": 265
       },
       "/watercolor-painting-for-beginners/": {
-        "lcp_ms": 956,
-        "cls": 0.0516,
-        "interaction_ms": 29,
-        "transfer_kb": 164
+        "lcp_ms": 1156,
+        "cls": 0.0586,
+        "interaction_ms": 20,
+        "transfer_kb": 163
       },
       "/painting/": {
-        "lcp_ms": 1104,
-        "cls": 0.0133,
-        "interaction_ms": 25,
-        "transfer_kb": 152
+        "lcp_ms": 1092,
+        "cls": 0,
+        "interaction_ms": 31,
+        "transfer_kb": 150
       },
       "/about/": {
-        "lcp_ms": 804,
-        "cls": 0.0294,
-        "interaction_ms": 18,
-        "transfer_kb": 133
+        "lcp_ms": 864,
+        "cls": 0.0317,
+        "interaction_ms": 23,
+        "transfer_kb": 131
       }
     }
   }
