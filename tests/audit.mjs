@@ -245,6 +245,7 @@ try {
       const page = await ctx.newPage();
       await page.goto(BASE + "/", { waitUntil: "networkidle" });
       await page.click("details.expander summary");
+      await page.waitForTimeout(400); // let the .2s button colour transition finish; mid-fade colours are not a real state
       await page.addScriptTag({ content: axeSource });
       const r = await page.evaluate(async () => await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] } }));
       for (const v of r.violations) probs.push(`${vp.width}px / (accordion open): ${v.id} x${v.nodes.length}`);

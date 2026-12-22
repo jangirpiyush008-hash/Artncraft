@@ -41,7 +41,7 @@ If you find an error, please tell us through our [Contact page](/contact/) and i
 
 ## Photography and Images
 
-Illustrations on this site are original artwork created for Art & Craft. If we use third-party photographs, we use only images whose license permits our use, store them on our own servers, keep a record of the source and license, and provide attribution wherever the license requires it. We do not present stock images as our own project photos.
+Photographs on this site come from third-party photographers and museum collections and are shown to illustrate a topic; they do not show our own finished projects. We use only images whose license permits our use, store them on our own servers, keep a record of the source and license, and provide attribution wherever the license requires it. We do not present stock images as our own project photos.
 
 ## Commercial Relationships
 

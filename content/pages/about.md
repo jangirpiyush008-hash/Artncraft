@@ -29,7 +29,7 @@ Our tutorials are organized into [Art Techniques](/art-techniques/), [DIY Projec
 
 ## How Our Content Is Made
 
-Articles are published under the Art & Craft name. We explain how topics are chosen, how tutorials are checked and how corrections are handled in our [Editorial Standards](/editorial-standards/). Illustrations on this site are original artwork created for Art & Craft unless a caption says otherwise.
+Articles are published under the Art & Craft name. We explain how topics are chosen, how tutorials are checked and how corrections are handled in our [Editorial Standards](/editorial-standards/). Photographs are by third-party photographers and museum collections, used under the CC0 public domain dedication and credited on each article.
 
 ## Independence and Advertising
 

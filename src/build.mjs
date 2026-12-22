@@ -139,10 +139,10 @@ const imgManifestPath = path.join(ROOT, "public/images/manifest.json");
 let images;
 try { images = JSON.parse(await readFile(imgManifestPath, "utf8")); }
 catch { const { buildImages } = await import("./images.mjs"); images = await buildImages(); }
-const { categoryImage } = await import("./illustrations.mjs");
+const { categoryImage } = await import("./photos.mjs");
 for (const c of categories) c.image = categoryImage[c.slug] || c.image;
 for (const x of [...articles.map((a) => a.image), ...categories.map((c) => c.image), "hero"]) {
-  if (!images[x]) throw new Error(`Missing illustration "${x}". Run npm run images.`);
+  if (!images[x]) throw new Error(`Missing photo "${x}". Run npm run images.`);
 }
 
 function img(name, { sizes = "100vw", eager = false, cls = "", alt } = {}) {
@@ -501,7 +501,7 @@ for (const a of articles) {
       <h1>${esc(typo(a.title))}</h1>
       <p class="lede">${esc(typo(a.excerpt))}</p>
       <p class="byline"><span>By <strong>${esc(a.author)}</strong></span><span>Published <time datetime="${a.published}">${fmtDate(a.published)}</time></span>${a.updated !== a.published ? `<span>Updated <time datetime="${a.updated}">${fmtDate(a.updated)}</time></span>` : ""}<span>${a.readingMinutes} min read</span></p>
-      <figure class="article-figure">${img(a.image, { eager: true, sizes: "(min-width: 1080px) 1040px, 100vw" })}<figcaption>Illustration: Art &amp; Craft</figcaption></figure>
+      <figure class="article-figure">${img(a.image, { eager: true, sizes: "(min-width: 1080px) 1040px, 100vw" })}<figcaption>Photo: ${esc(images[a.image].author)} (CC0)</figcaption></figure>
     </div>
   </header>
   <div class="wrap article-layout">

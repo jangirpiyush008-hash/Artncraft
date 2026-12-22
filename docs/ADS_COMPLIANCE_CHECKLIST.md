@@ -17,4 +17,4 @@ This checklist records what has been implemented. It is **not** a guarantee of G
 | No ad code until an account is approved | Done (no AdSense code present) |
 | When ads are added: label "Advertisement", separate from content, no accidental-click placement, update disclosure, Privacy and Cookie policies, consent for ad storage | Pending (future) |
 | Real domain on HTTPS with matching canonical URLs | Pending (domain not yet supplied) |
-| Real photography with licence records | Pending (photo hosts blocked during build; original illustrations used) |
+| Real photography with licence records | Done (15 CC0 photos, self-hosted; see IMAGE_ATTRIBUTION.md) |

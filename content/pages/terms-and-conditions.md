@@ -16,14 +16,14 @@ These Terms and Conditions govern your use of {{siteHost}} (the "Site"), publish
 
 You may read, print and share links to our articles for personal, non-commercial use. You agree not to:
 
-- Copy or republish our articles or illustrations in full or in substantial part without written permission.
+- Copy or republish our articles in full or in substantial part without written permission.
 - Use the Site in a way that is unlawful, harmful or that interferes with its operation or security.
 - Attempt to gain unauthorized access to the Site or the systems that host it.
 - Use automated tools to copy content from the Site in bulk.
 
 ## Intellectual Property
 
-Unless stated otherwise, the text, illustrations, design and layout of the Site are owned by {{copyrightOwner}} and are protected by copyright and other laws. Short quotations with a clear credit and a link to the original article are welcome. Projects you make by following our tutorials are yours.
+Unless stated otherwise, the text, design and layout of the Site are owned by {{copyrightOwner}} and are protected by copyright and other laws. Photographs are third-party works released under CC0 and are not claimed as our property. Short quotations with a clear credit and a link to the original article are welcome. Projects you make by following our tutorials are yours.
 
 ## Your Responsibilities When Following Tutorials
 

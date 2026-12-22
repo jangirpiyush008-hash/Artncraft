@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T16:23:40.655Z",
+  "generated": "2026-12-22T16:50:25.468Z",
   "checks": [
     {
       "name": "Production build refuses unconfirmed publisher details",
@@ -167,27 +167,27 @@
   "metrics": {
     "lab": {
       "/": {
-        "lcp_ms": 1044,
-        "cls": 0,
-        "interaction_ms": 27,
-        "transfer_kb": 208
+        "lcp_ms": 1088,
+        "cls": 0.013,
+        "interaction_ms": 32,
+        "transfer_kb": 268
       },
       "/watercolor-painting-for-beginners/": {
-        "lcp_ms": 912,
-        "cls": 0,
-        "interaction_ms": 20,
-        "transfer_kb": 151
+        "lcp_ms": 956,
+        "cls": 0.0516,
+        "interaction_ms": 29,
+        "transfer_kb": 164
       },
       "/painting/": {
-        "lcp_ms": 1072,
+        "lcp_ms": 1104,
         "cls": 0.0133,
-        "interaction_ms": 24,
-        "transfer_kb": 145
+        "interaction_ms": 25,
+        "transfer_kb": 152
       },
       "/about/": {
-        "lcp_ms": 840,
+        "lcp_ms": 804,
         "cls": 0.0294,
-        "interaction_ms": 28,
+        "interaction_ms": 18,
         "transfer_kb": 133
       }
     }

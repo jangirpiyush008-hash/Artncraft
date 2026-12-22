@@ -22,7 +22,7 @@ npm run build:production   # live build; refuses to run until publisher details 
 | `content/categories/*.md` | 8 category pages + Creative Ideas archive |
 | `content/pages/*.md` | About, Contact, Editorial Standards, Privacy, Terms, Cookie Policy, Advertising Disclosure |
 | `src/build.mjs` | Generator: pages, JSON-LD, sitemap, robots, headers, redirects, search index, Amplify headers |
-| `src/illustrations.mjs`, `src/images.mjs` | Original SVG artwork → responsive WebP (480/800/1200) + OG JPEG |
+| `src/photos/`, `src/photos.mjs`, `src/images.mjs` | CC0 photos and their licence register → responsive WebP (480/800/1200) + OG JPEG |
 | `src/assets/` | `site.css` (design system) and `site.js` (menu, accordion, search, consent) |
 | `public/` | Fonts (self-hosted, SIL OFL) and generated images |
 | `tests/audit.mjs` | Automated audit (SEO, links, headings, schema, CSP, axe-core, keyboard, consent, lab CWV) |
